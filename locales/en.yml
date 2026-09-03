@@ -1,0 +1,12 @@
+en:
+  theme_metadata:
+    description: "Dynamisches Kategorien-Panel fuer das TK Forum Theme: listet die echten Foren-Kategorien im Hero-Slot, mit automatisch zugeordnetem Line-Icon je Kategorie."
+    settings:
+      panel_title: "Ueberschrift des Panels."
+      panel_subtitle: "Kurzer Erklaertext unter der Ueberschrift (leer = ausblenden)."
+      only_top_level: "Nur Hauptkategorien anzeigen (keine Unterkategorien)."
+      max_categories: "Maximale Anzahl angezeigter Kategorien."
+      show_topic_count: "Anzahl der Themen je Kategorie anzeigen."
+      exclude_categories: "Auszuschliessende Kategorien - Slug oder ID, ein Eintrag pro Zeile."
+      icon_overrides: "Icon je Kategorie erzwingen. Ein Eintrag pro Zeile: slug,icon. Icons: server, storage, network, edge, linux, virt, automation, ops, chip, shield, cloud, wrench, book, chat, default."
+      order_by: "position = Discourse-Reihenfolge, activity = zuletzt aktive zuerst."

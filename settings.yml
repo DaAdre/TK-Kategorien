@@ -1,0 +1,48 @@
+# =============================================================================
+#  TK Kategorien  ·  dynamisches Kategorien-Panel im Hero
+#  Fuellt den Slot  data-tk-slot="aside"  des TK Forum Themes.
+# =============================================================================
+
+panel_title:
+  type: string
+  default: "Kategorien"
+
+panel_subtitle:
+  type: string
+  default: "Die Themenbereiche im Überblick. Jede Kategorie ist eigenständig abonnierbar."
+
+only_top_level:
+  type: bool
+  default: true
+
+max_categories:
+  type: integer
+  default: 8
+  min: 1
+  max: 30
+
+show_topic_count:
+  type: bool
+  default: false
+
+# Kategorien ausschliessen: Slugs oder IDs, mit "|" getrennt
+exclude_categories:
+  type: list
+  list_type: simple
+  default: ""
+
+# Icon je Kategorie erzwingen: "slug,icon" pro Zeile.
+# Icons: server, storage, network, edge, linux, virt, automation, ops, chip,
+#        shield, cloud, wrench, book, chat, default
+icon_overrides:
+  type: list
+  list_type: simple
+  default: ""
+
+# Reihenfolge: "position" (Discourse-Sortierung) oder "activity"
+order_by:
+  type: enum
+  default: position
+  choices:
+    - position
+    - activity
