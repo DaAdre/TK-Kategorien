@@ -1,31 +1,15 @@
 # =============================================================================
-#  TK Kategorien  ·  dynamisches Kategorien-Panel im Hero
-#  Fuellt den Slot  data-tk-slot="aside"  des TK Forum Themes.
+#  TK Kategorien
+#   - Kategorien-Panel im Hero  -> Outlet tk-hero-aside (TK Forum Theme)
+#   - Kategorienseite /categories -> Outlet above-discovery-categories
+#  Beides speist sich aus den echten Kategorien des Forums.
 # =============================================================================
 
-panel_title:
-  type: string
-  default: "Kategorien"
-
-panel_subtitle:
-  type: string
-  default: "Die Themenbereiche im Überblick. Jede Kategorie ist eigenständig abonnierbar."
-
+# ---- gemeinsam --------------------------------------------------------------
 only_top_level:
   type: bool
   default: true
 
-max_categories:
-  type: integer
-  default: 8
-  min: 1
-  max: 30
-
-show_topic_count:
-  type: bool
-  default: false
-
-# Kategorien ausschliessen: Slugs oder IDs, mit "|" getrennt
 exclude_categories:
   type: list
   list_type: simple
@@ -46,3 +30,67 @@ order_by:
   choices:
     - position
     - activity
+
+# ---- Hero-Panel -----------------------------------------------------------
+panel_title:
+  type: string
+  default: "Kategorien"
+
+panel_subtitle:
+  type: string
+  default: "Die Themenbereiche im Überblick. Jede Kategorie ist eigenständig abonnierbar."
+
+max_categories:
+  type: integer
+  default: 8
+  min: 1
+  max: 30
+
+show_topic_count:
+  type: bool
+  default: false
+
+# ---- Kategorienseite (/categories) als Kachel-Grid ---------------------
+enable_categories_page:
+  type: bool
+  default: true
+
+categories_page_title:
+  type: string
+  default: "Unsere Kategorien"
+
+categories_page_intro:
+  type: string
+  default: "Alle Themenbereiche des Forums auf einen Blick. Such dir die Kategorien aus, die zu deinem Alltag passen, und abonniere sie, um bei neuen Beiträgen benachrichtigt zu werden. Jede Kategorie hat einen klaren Fokus, damit Fragen und Antworten dauerhaft auffindbar bleiben."
+
+categories_page_columns:
+  type: enum
+  default: "3"
+  choices:
+    - "2"
+    - "3"
+    - "4"
+
+# Laenge, auf die die Kategorie-Beschreibung gekuerzt wird (0 = nicht kuerzen)
+description_max_length:
+  type: integer
+  default: 220
+  min: 0
+  max: 600
+
+topics_label:
+  type: string
+  default: "Typische Themen:"
+
+# Beschreibung je Kategorie ueberschreiben: "slug,Text" pro Zeile.
+# Ohne Eintrag wird die echte Kategorie-Beschreibung verwendet.
+category_descriptions:
+  type: list
+  list_type: simple
+  default: ""
+
+# Zusatzzeile "Typische Themen" je Kategorie: "slug,Text" pro Zeile.
+category_topics:
+  type: list
+  list_type: simple
+  default: ""
