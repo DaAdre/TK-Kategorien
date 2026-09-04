@@ -3,8 +3,8 @@ import { htmlSafe } from "@ember/template";
 import { iconFor } from "../lib/tk-categories";
 
 /**
- * Rendert das Line-Icon einer Kategorie.
- *   <TkCategoryIcon @category={{cat}} @class="tk-cat__icon" />
+ * Line-Icon einer Kategorie. Klasse per ...attributes vom Aufrufer:
+ *   <TkCategoryIcon @category={{cat}} class="tk-cat__icon" />
  */
 export default class TkCategoryIcon extends Component {
   get svg() {
@@ -12,6 +12,6 @@ export default class TkCategoryIcon extends Component {
   }
 
   <template>
-    <span class={{@class}}>{{this.svg}}</span>
+    <span class="tk-cat-icon" ...attributes>{{this.svg}}</span>
   </template>
 }

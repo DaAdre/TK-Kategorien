@@ -90,7 +90,7 @@ export default class TkCategoryTiles extends Component {
             <a class="tk-cat-tile" href={{row.url}}>
               <TkCategoryIcon
                 @category={{row.category}}
-                @class="tk-cat-tile__icon"
+                class="tk-cat-tile__icon"
               />
               <span class="tk-cat-tile__body">
                 <span class="tk-cat-tile__name">{{row.name}}</span>
