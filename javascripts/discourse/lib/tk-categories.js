@@ -5,8 +5,9 @@
  *  - Filtern / Sortieren von Kategorienlisten anhand der Einstellungen
  *
  *  WICHTIG: Icons hier sind JS-STRINGS. Eigene / Streamline-SVGs NICHT hier
- *  einfügen, sondern als <symbol> ins Theme-Sprite  assets/icons/tk-icons.svg
- *  (Setting `use_sprite_icons` bzw. `icon_overrides` = Symbol-Name).
+ *  einfügen, sondern als <symbol> ins Theme-Sprite  assets/icons/tk-icons.svg.
+ *
+ *  Icon-Auswahl pro Kategorie -> Einstellung  category_icons  (Dropdown).
  */
 
 export const ICONS = {
@@ -42,21 +43,23 @@ export const ICONS = {
     '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg>',
 };
 
+// Heuristik-Fallback: nur Slug + Name (NICHT die Beschreibung -> sonst matcht
+// z. B. "Diskussion" auf "disk"). Kurze Tokens mit Wortgrenzen.
 const HEURISTIC = [
-  [/(server|hardware|rack|blade|dell|hpe|supermicro|lenovo)/, "server"],
-  [/(storage|san|nas|zfs|ceph|raid|disk|festplatt)/, "storage"],
-  [/(netzwerk|network|lan|vlan|wan|switch|router|firewall|bgp|dns|dhcp)/, "network"],
-  [/(edge|industrie|industrial|iiot|iot|scada|sps|plc)/, "edge"],
-  [/(linux|unix|bsd|debian|ubuntu|rhel|suse|betriebssystem|kernel)/, "linux"],
-  [/(virt|container|docker|kubernet|k8s|proxmox|vmware|hyperv|lxc|kvm)/, "virt"],
-  [/(automat|ansible|terraform|iac|puppet|salt|pipeline)/, "automation"],
-  [/(betrieb|praxis|trouble|ops|monitoring|incident|debug|logging|alerting)/, "ops"],
-  [/(security|sicherheit|hardening|cve|pentest|iam)/, "shield"],
-  [/(cloud|aws|azure|gcp|hetzner|openstack)/, "cloud"],
-  [/(cpu|gpu|chip|firmware|bios|uefi|nvme)/, "chip"],
-  [/(wartung|migration|update|patch|lifecycle)/, "wrench"],
-  [/(doku|wiki|guide|tutorial|howto|handbuch)/, "book"],
-  [/(ankuend|announce|news|aktuelles|meta|feedback|offtopic|vorstellung|lounge)/, "chat"],
+  [/(server|hardware|\brack\b|blade|dell|hpe|supermicro|lenovo)/, "server"],
+  [/(storage|\bsan\b|\bnas\b|zfs|ceph|\braid\b|\bdisks?\b|festplatt)/, "storage"],
+  [/(netzwerk|network|\blan\b|vlan|\bwan\b|switch|router|firewall|\bbgp\b|\bdns\b|\bdhcp\b)/, "network"],
+  [/(\bedge\b|industrie|industrial|iiot|\biot\b|scada|\bsps\b|\bplc\b)/, "edge"],
+  [/(linux|unix|\bbsd\b|debian|ubuntu|rhel|suse|betriebssystem|kernel)/, "linux"],
+  [/(virt|container|docker|kubernet|\bk8s\b|proxmox|vmware|hyper-?v|\blxc\b|\bkvm\b)/, "virt"],
+  [/(automat|ansible|terraform|\biac\b|puppet|\bsalt\b|pipeline|scripting)/, "automation"],
+  [/(betrieb|praxis|trouble|\bops\b|monitoring|incident|debugging|logging|alerting)/, "ops"],
+  [/(security|sicherheit|hardening|\bcve\b|pentest|\biam\b)/, "shield"],
+  [/(cloud|\baws\b|azure|\bgcp\b|hetzner|openstack)/, "cloud"],
+  [/(\bcpu\b|\bgpu\b|\bchip\b|firmware|bios|uefi|nvme)/, "chip"],
+  [/(wartung|migration|patching|lifecycle)/, "wrench"],
+  [/(\bdoku\b|\bwiki\b|guide|tutorial|howto|handbuch|knowledge)/, "book"],
+  [/(ankuend|announce|\bnews\b|aktuelles|\bmeta\b|feedback|offtopic|off-topic|vorstellung|lounge)/, "chat"],
 ];
 
 const DIACRITICS = /[̀-ͯ]/g;
@@ -88,6 +91,27 @@ export function pairMap(value) {
   return map;
 }
 
+// Einstellung `category_icons` (type: objects) -> Map(categoryId -> iconName)
+let _catIconMap;
+function catIconMap() {
+  if (!_catIconMap) {
+    _catIconMap = new Map();
+    const rows = Array.isArray(settings.category_icons)
+      ? settings.category_icons
+      : [];
+    rows.forEach((row) => {
+      const cat = row && row.category;
+      const id = Array.isArray(cat) ? cat[0] : cat;
+      const icon = row && row.icon ? String(row.icon).trim() : "";
+      if (id != null && icon) {
+        _catIconMap.set(Number(id), icon);
+      }
+    });
+  }
+  return _catIconMap;
+}
+
+// Legacy "slug,icon"
 let _iconOverrideMap;
 function iconOverrideMap() {
   if (!_iconOverrideMap) {
@@ -101,9 +125,8 @@ function iconOverrideMap() {
   return _iconOverrideMap;
 }
 
-// Icon-Name aus dem Discourse-Sprite (eigenes Icon, FA-Icon, fab-*/far-*,
-// Streamline-Symbol) -> <svg><use href="#name">. Der Name muss im Sprite
-// (assets/icons/tk-icons.svg) und/oder in svg_icon_subset stehen.
+// Icon-Name aus dem Discourse-Sprite -> <svg><use href="#name">.
+// Muss im Sprite (assets/icons/tk-icons.svg) und/oder in svg_icon_subset stehen.
 function spriteIcon(name) {
   const id = String(name).replace(/[^a-z0-9-]/gi, "");
   return `<svg class="fa d-icon d-icon-${id} svg-icon svg-string" aria-hidden="true"><use href="#${id}"></use></svg>`;
@@ -117,26 +140,45 @@ function builtin(key) {
   return ICONS[key] || ICONS.default;
 }
 
-export function iconFor(category) {
-  if (!category) {
-    return builtin("default");
-  }
+// Beliebiger Name: eingebauter Key -> builtin(); sonst Sprite-/FA-Name.
+function resolveIcon(name) {
+  return ICONS[name] ? builtin(name) : spriteIcon(name);
+}
 
-  const override = iconOverrideMap().get(norm(category.slug));
-  if (override) {
-    // eingebauter Key -> builtin(); sonst freier Sprite-/FA-Icon-Name
-    return ICONS[override] ? builtin(override) : spriteIcon(override);
+function fallbackIcon(category) {
+  if (settings.icon_fallback === "fixed") {
+    return resolveIcon(String(settings.fallback_icon || "tk-default").trim());
   }
-
-  const haystack = `${norm(category.slug)} ${norm(category.name)} ${norm(
-    category.description_text
-  )}`;
-  for (const [pattern, key] of HEURISTIC) {
-    if (pattern.test(haystack)) {
-      return builtin(key);
+  if (category) {
+    const haystack = `${norm(category.slug)} ${norm(category.name)}`;
+    for (const [pattern, key] of HEURISTIC) {
+      if (pattern.test(haystack)) {
+        return builtin(key);
+      }
     }
   }
   return builtin("default");
+}
+
+export function iconFor(category) {
+  if (!category) {
+    return fallbackIcon(null);
+  }
+
+  // 1. explizite Zuordnung (Einstellung category_icons)
+  const explicit = catIconMap().get(Number(category.id));
+  if (explicit) {
+    return resolveIcon(explicit);
+  }
+
+  // 2. Legacy icon_overrides (slug,icon)
+  const override = iconOverrideMap().get(norm(category.slug));
+  if (override) {
+    return resolveIcon(override);
+  }
+
+  // 3. Heuristik / fester Fallback
+  return fallbackIcon(category);
 }
 
 let _excluded;
@@ -162,7 +204,7 @@ export function filterCategories(list, { limit } = {}) {
   }
 
   result = result.filter((c) => {
-    if (c.isUncategorizedCategory) {
+    if (c.isUncategorizedCategory || norm(c.slug) === "uncategorized") {
       return false;
     }
     if (exclude.has(String(c.id)) || exclude.has(norm(c.slug))) {

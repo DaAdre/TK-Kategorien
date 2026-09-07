@@ -1,12 +1,15 @@
 en:
   theme_metadata:
-    description: "Kategorien fuer das TK Forum Theme: kompaktes Panel im Hero UND die Kategorienseite /categories als Kachel-Grid - beides dynamisch aus den echten Foren-Kategorien, mit automatisch zugeordnetem Line-Icon."
+    description: "Kategorien fuer das TK Forum Theme: kompaktes Panel im Hero UND die Kategorienseite /categories als Kachel-Grid - beides dynamisch aus den echten Foren-Kategorien. Icon je Kategorie waehlbar (category_icons)."
     settings:
       only_top_level: "Nur Hauptkategorien anzeigen (keine Unterkategorien)."
       exclude_categories: "Auszuschliessende Kategorien - Slug oder ID, ein Eintrag pro Zeile."
-      icon_overrides: "Icon je Kategorie erzwingen. Ein Eintrag pro Zeile: slug,icon. Eingebaute Line-Icons: server, storage, network, edge, linux, virt, automation, ops, chip, shield, cloud, wrench, book, chat, default. Alternativ ein Discourse-/Font-Awesome-/eigener Sprite-Name (z. B. tk-rack, fab-github) - der muss im Sprite bzw. in svg_icon_subset stehen (siehe assets/icons/README.md im Theme)."
+      use_sprite_icons: "Statt der eingebauten Inline-Icons die Symbole tk-<key> aus dem Theme-Sprite (assets/icons/tk-icons.svg) nutzen. Die tk-* muessen in svg_icon_subset stehen."
+      category_icons: "Icon je Kategorie: Kategorie im Dropdown waehlen, Icon-Namen eintragen. Vorrang vor Heuristik und icon_overrides. Namen: tk-server, tk-storage, tk-network, tk-edge, tk-linux, tk-virt, tk-automation, tk-ops, tk-chip, tk-shield, tk-cloud, tk-wrench, tk-book, tk-chat, tk-default, tk-support, tk-calendar, tk-team - oder ein Font-Awesome-/Discourse-Icon. Jeder Name muss in svg_icon_subset stehen (siehe assets/icons/README.md)."
+      icon_fallback: "Fuer Kategorien ohne Eintrag in category_icons: heuristic = Icon aus Slug/Name raten; fixed = immer fallback_icon."
+      fallback_icon: "Icon-Name, wenn icon_fallback = fixed."
+      icon_overrides: "Alt / einfache Variante: Icon je Kategorie als 'slug,icon' pro Zeile. category_icons oben ist der empfohlene Weg."
       order_by: "position = Discourse-Reihenfolge, activity = zuletzt aktive zuerst."
-      use_sprite_icons: "Statt der eingebauten Inline-Icons die Symbole tk-<key> aus dem Theme-Sprite (assets/icons/tk-icons.svg) nutzen - z. B. fuer eine durchgaengige Streamline-Light-Icon-Sprache. Die tk-* muessen in svg_icon_subset stehen."
       panel_title: "Ueberschrift des Hero-Panels."
       panel_subtitle: "Kurzer Erklaertext unter der Panel-Ueberschrift (leer = ausblenden)."
       max_categories: "Maximale Anzahl Kategorien im Hero-Panel."

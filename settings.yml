@@ -15,18 +15,54 @@ exclude_categories:
   list_type: simple
   default: ""
 
+# ---- Icons ---------------------------------------------------------------
+
 # Statt der eingebauten Inline-Line-Icons die Symbole tk-<key> aus dem
-# Theme-Sprite (assets/icons/tk-icons.svg) verwenden - z.B. fuer eine
-# durchgaengige Streamline-Light-Icon-Sprache. Die tk-* muessen dann in
-# svg_icon_subset stehen.
+# Theme-Sprite (assets/icons/tk-icons.svg) verwenden.
+# Die tk-* muessen in svg_icon_subset stehen.
 use_sprite_icons:
   type: bool
   default: false
 
-# Icon je Kategorie erzwingen: "slug,icon" pro Zeile.
-# icon = eingebauter Key (server, storage, network, edge, linux, virt,
-#        automation, ops, chip, shield, cloud, wrench, book, chat, default)
-#        ODER ein Sprite-/Font-Awesome-Name (tk-rack, fab-github, far-bell ...).
+# Icon je Kategorie: Kategorie im Dropdown auswaehlen + Icon-Namen eintragen.
+# Hat Vorrang vor Heuristik und icon_overrides.
+# Icon-Namen (Sprite):
+#   tk-server tk-storage tk-network tk-edge tk-linux tk-virt tk-automation
+#   tk-ops tk-chip tk-shield tk-cloud tk-wrench tk-book tk-chat tk-default
+#   tk-support tk-calendar tk-team
+# oder ein Font-Awesome-/Discourse-Icon (folder, users, calendar-days, fab-github …).
+# Jeder verwendete Name muss in der Site-Einstellung svg_icon_subset stehen.
+category_icons:
+  type: objects
+  default: []
+  schema:
+    name: eintrag
+    properties:
+      category:
+        type: categories
+        required: true
+        validations:
+          max: 1
+      icon:
+        type: string
+        required: true
+
+# Fallback fuer Kategorien ohne Eintrag in category_icons:
+#   heuristic = Icon anhand von Slug/Name raten
+#   fixed     = immer fallback_icon
+icon_fallback:
+  type: enum
+  default: heuristic
+  choices:
+    - heuristic
+    - fixed
+
+fallback_icon:
+  type: string
+  default: "tk-default"
+
+# Alt / einfache Variante: "slug,icon" pro Zeile. Wird weiter beruecksichtigt,
+# aber category_icons oben ist der empfohlene Weg.
 icon_overrides:
   type: list
   list_type: simple

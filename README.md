@@ -30,8 +30,26 @@ javascripts/discourse/
 
 ## Einstellungen
 
-**Gemeinsam:** `only_top_level`, `exclude_categories` (Slugs/IDs),
-`icon_overrides` (`slug,icon` pro Zeile), `order_by` (`position` | `activity`).
+**Icons:**
+
+- **`category_icons`** *(empfohlen)* – pro Zeile eine Kategorie im Dropdown
+  wählen + Icon-Namen eintragen. Vorrang vor allem anderen.
+- `icon_fallback` – für Kategorien ohne Eintrag: `heuristic` (aus Slug/Name
+  raten) oder `fixed` (immer `fallback_icon`).
+- `fallback_icon` – Icon für `icon_fallback = fixed`.
+- `use_sprite_icons` – eingebaute Line-Icons durch die Sprite-Symbole
+  `tk-<key>` ersetzen (durchgängige Streamline-Sprache).
+- `icon_overrides` – alt, `slug,icon` pro Zeile (weiter unterstützt).
+
+Icon-Namen: Sprite-Symbole aus `assets/icons/tk-icons.svg`
+(`tk-server, tk-storage, tk-network, tk-edge, tk-linux, tk-virt, tk-automation,
+tk-ops, tk-chip, tk-shield, tk-cloud, tk-wrench, tk-book, tk-chat, tk-default,
+tk-support, tk-calendar, tk-team`) **oder** ein Font-Awesome-/Discourse-Icon
+(`folder`, `users`, `calendar-days`, `fab-github` …). Jeder verwendete Name muss
+in der Site-Einstellung **`svg_icon_subset`** stehen.
+
+**Reihenfolge / Filter:** `order_by` (`position` | `activity`), `only_top_level`,
+`exclude_categories` (Slugs/IDs).
 
 **Hero-Panel:** `panel_title`, `panel_subtitle`, `max_categories`,
 `show_topic_count`.
@@ -41,9 +59,6 @@ javascripts/discourse/
 `description_max_length` (0 = nicht kürzen), `topics_label`,
 `category_descriptions` (`slug,Text` – überschreibt die Kategorie-Beschreibung),
 `category_topics` (`slug,Text` – „Typische Themen"-Zeile).
-
-Icons: `server, storage, network, edge, linux, virt, automation, ops, chip,
-shield, cloud, wrench, book, chat, default`.
 
 ## Installation
 
