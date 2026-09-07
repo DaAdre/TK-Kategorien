@@ -15,9 +15,18 @@ exclude_categories:
   list_type: simple
   default: ""
 
+# Statt der eingebauten Inline-Line-Icons die Symbole tk-<key> aus dem
+# Theme-Sprite (assets/icons/tk-icons.svg) verwenden - z.B. fuer eine
+# durchgaengige Streamline-Light-Icon-Sprache. Die tk-* muessen dann in
+# svg_icon_subset stehen.
+use_sprite_icons:
+  type: bool
+  default: false
+
 # Icon je Kategorie erzwingen: "slug,icon" pro Zeile.
-# Icons: server, storage, network, edge, linux, virt, automation, ops, chip,
-#        shield, cloud, wrench, book, chat, default
+# icon = eingebauter Key (server, storage, network, edge, linux, virt,
+#        automation, ops, chip, shield, cloud, wrench, book, chat, default)
+#        ODER ein Sprite-/Font-Awesome-Name (tk-rack, fab-github, far-bell ...).
 icon_overrides:
   type: list
   list_type: simple

@@ -4,8 +4,9 @@ en:
     settings:
       only_top_level: "Nur Hauptkategorien anzeigen (keine Unterkategorien)."
       exclude_categories: "Auszuschliessende Kategorien - Slug oder ID, ein Eintrag pro Zeile."
-      icon_overrides: "Icon je Kategorie erzwingen. Ein Eintrag pro Zeile: slug,icon. Icons: server, storage, network, edge, linux, virt, automation, ops, chip, shield, cloud, wrench, book, chat, default."
+      icon_overrides: "Icon je Kategorie erzwingen. Ein Eintrag pro Zeile: slug,icon. Eingebaute Line-Icons: server, storage, network, edge, linux, virt, automation, ops, chip, shield, cloud, wrench, book, chat, default. Alternativ ein Discourse-/Font-Awesome-/eigener Sprite-Name (z. B. tk-rack, fab-github) - der muss im Sprite bzw. in svg_icon_subset stehen (siehe assets/icons/README.md im Theme)."
       order_by: "position = Discourse-Reihenfolge, activity = zuletzt aktive zuerst."
+      use_sprite_icons: "Statt der eingebauten Inline-Icons die Symbole tk-<key> aus dem Theme-Sprite (assets/icons/tk-icons.svg) nutzen - z. B. fuer eine durchgaengige Streamline-Light-Icon-Sprache. Die tk-* muessen in svg_icon_subset stehen."
       panel_title: "Ueberschrift des Hero-Panels."
       panel_subtitle: "Kurzer Erklaertext unter der Panel-Ueberschrift (leer = ausblenden)."
       max_categories: "Maximale Anzahl Kategorien im Hero-Panel."
