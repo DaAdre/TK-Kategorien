@@ -6,15 +6,21 @@ Zwei Ansichten, beide dynamisch aus den **echten Kategorien** des Forums
 
 1. **Hero-Panel** – kompakte Kategorienliste im Hero der Startseite.
    `renderInOutlet("tk-hero-aside", …)` → Outlet aus dem TK Forum Theme,
-   Quelle `site.categories`.
+   Quelle `site.categories`. Schrift immer weiß; Kategorien mit
+   **ungelesenen / neuen** Themen werden nur durch fette Schrift + einen
+   neutralen Zähler-Badge markiert – Signal via `service:topic-tracking-state`.
 2. **Kategorienseite `/categories`** – als **Kachel-Grid** mit Icon,
    Beschreibung und optionaler „Typische Themen"-Zeile.
    `renderInOutlet("above-discovery-categories", …)`, Quelle
    `@outletArgs.categories` (rechte-gefiltert, vom Route geladen).
+3. **Kategorie-Header** – Banner oben auf einer Kategorieseite `/c/<slug>`
+   (Icon, Name, Beschreibung, Unterkategorien-Chips, Themenzahl).
+   `renderInOutlet("below-site-header", …)`, Quelle `service:discovery`.
+   Setting `show_category_header`.
 
 Solange das Grid sichtbar ist, trägt `<html>` die Klasse
 `tk-category-tiles-active`; darüber blendet das Theme die Standard-Liste aus.
-Neue Kategorie im Admin → erscheint automatisch in beiden Ansichten.
+Neue Kategorie im Admin → erscheint automatisch in allen Ansichten.
 
 ## Dateien
 
@@ -24,7 +30,8 @@ javascripts/discourse/
 ├── components/
 │   ├── tk-category-icon.gjs        # Line-Icon einer Kategorie
 │   ├── tk-category-panel.gjs       # Hero-Panel  (site.categories)
-│   └── tk-category-tiles.gjs       # /categories  (@outletArgs.categories)
+│   ├── tk-category-tiles.gjs       # /categories  (@outletArgs.categories)
+│   └── tk-category-header.gjs      # /c/<slug>-Banner  (service:discovery)
 └── api-initializers/tk-kategorien.js
 ```
 

@@ -12,6 +12,7 @@ import TkCategoryIcon from "./tk-category-icon";
  */
 export default class TkCategoryPanel extends Component {
   @service site;
+  @service topicTrackingState;
 
   get title() {
     return settings.panel_title;
@@ -21,14 +22,36 @@ export default class TkCategoryPanel extends Component {
     return settings.panel_subtitle;
   }
 
-  get categories() {
-    return filterCategories(this.site.categories, {
-      limit: parseInt(settings.max_categories, 10) || 8,
-    });
-  }
-
   get showCount() {
     return settings.show_topic_count;
+  }
+
+  /**
+   * Ungelesene / neue Themen einer Kategorie (inkl. Unterkategorien).
+   * Signatur mit Options-Objekt ist seit Discourse 3.x stabil.
+   */
+  unreadFor(category) {
+    const tts = this.topicTrackingState;
+    if (!tts || !category) {
+      return 0;
+    }
+    const opts = { categoryId: category.id };
+    const unread = tts.countUnread?.(opts) || 0;
+    const fresh = tts.countNew?.(opts) || 0;
+    return unread + fresh;
+  }
+
+  get rows() {
+    // messageCount als Tracking-Abhaengigkeit: neu berechnen, wenn der
+    // TopicTrackingState per MessageBus aktualisiert wird.
+    void this.topicTrackingState?.messageCount;
+
+    return filterCategories(this.site.categories, {
+      limit: parseInt(settings.max_categories, 10) || 8,
+    }).map((category) => ({
+      category,
+      unread: this.unreadFor(category),
+    }));
   }
 
   @action
@@ -37,7 +60,7 @@ export default class TkCategoryPanel extends Component {
   }
 
   <template>
-    {{#if this.categories.length}}
+    {{#if this.rows.length}}
       <aside class="tk-panel tk-panel--categories" {{didInsert this.markHero}}>
         <div class="tk-panel__head">
           <h2>{{this.title}}</h2>
@@ -47,12 +70,23 @@ export default class TkCategoryPanel extends Component {
         </div>
 
         <div class="tk-cat-list">
-          {{#each this.categories as |category|}}
-            <a class="tk-cat" href={{category.url}}>
-              <TkCategoryIcon @category={{category}} class="tk-cat__icon" />
-              <span class="tk-cat__label">{{category.name}}</span>
-              {{#if this.showCount}}
-                <span class="tk-cat__count">{{category.topic_count}}</span>
+          {{#each this.rows as |row|}}
+            <a
+              class="tk-cat {{if row.unread 'tk-cat--unread'}}"
+              href={{row.category.url}}
+            >
+              <TkCategoryIcon
+                @category={{row.category}}
+                class="tk-cat__icon"
+              />
+              <span class="tk-cat__label">{{row.category.name}}</span>
+              {{#if row.unread}}
+                <span
+                  class="tk-cat__badge"
+                  title="{{row.unread}} ungelesen"
+                >{{row.unread}}</span>
+              {{else if this.showCount}}
+                <span class="tk-cat__count">{{row.category.topic_count}}</span>
               {{/if}}
             </a>
           {{/each}}
