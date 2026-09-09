@@ -22,7 +22,7 @@ exclude_categories:
 # Die tk-* muessen in svg_icon_subset stehen.
 use_sprite_icons:
   type: bool
-  default: false
+  default: true
 
 # Icon je Kategorie: Kategorie im Dropdown auswaehlen + Icon-Namen eintragen.
 # Hat Vorrang vor Heuristik und icon_overrides.
@@ -83,7 +83,7 @@ panel_title:
 
 panel_subtitle:
   type: string
-  default: "Die Themenbereiche im Überblick. Jede Kategorie ist eigenständig abonnierbar."
+  default: "Die Themenbereiche im Überblick."
 
 max_categories:
   type: integer
