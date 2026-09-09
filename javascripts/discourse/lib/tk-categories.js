@@ -39,6 +39,8 @@ export const ICONS = {
     '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 16h13"/></svg>',
   chat:
     '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg>',
+  team:
+    '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
   default:
     '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg>',
 };
@@ -59,7 +61,8 @@ const HEURISTIC = [
   [/(\bcpu\b|\bgpu\b|\bchip\b|firmware|bios|uefi|nvme)/, "chip"],
   [/(wartung|migration|patching|lifecycle)/, "wrench"],
   [/(\bdoku\b|\bwiki\b|guide|tutorial|howto|handbuch|knowledge)/, "book"],
-  [/(ankuend|announce|\bnews\b|aktuelles|\bmeta\b|feedback|offtopic|off-topic|vorstellung|lounge)/, "chat"],
+  [/(\bteam\b|redaktion|mitarbeit|kolleg|\bcrew\b|\bstaff\b|belegschaft|moderation)/, "team"],
+  [/(allgemein|general|smalltalk|plauderei|community|willkommen|welcome|ankuend|announce|\bnews\b|aktuelles|\bmeta\b|feedback|offtopic|off-topic|vorstellung|lounge)/, "chat"],
 ];
 
 const DIACRITICS = /[̀-ͯ]/g;
