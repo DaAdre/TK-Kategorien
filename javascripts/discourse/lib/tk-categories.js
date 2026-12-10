@@ -180,7 +180,15 @@ export function iconFor(category) {
     return resolveIcon(override);
   }
 
-  // 3. Heuristik / fester Fallback
+  // 3. Natives Discourse-Kategorie-Icon (Kategorie bearbeiten -> Style ->
+  // Icon). Wird automatisch übernommen, ohne dass man es hier nochmal
+  // pflegen muss - category_icons/icon_overrides bleiben als bewusste
+  // Übersteuerung weiterhin möglich (siehe oben).
+  if (category.style_type === "icon" && category.icon) {
+    return resolveIcon(String(category.icon).trim());
+  }
+
+  // 4. Heuristik / fester Fallback
   return fallbackIcon(category);
 }
 
@@ -211,6 +219,9 @@ export function filterCategories(list, { limit } = {}) {
       return false;
     }
     if (exclude.has(String(c.id)) || exclude.has(norm(c.slug))) {
+      return false;
+    }
+    if (settings.hide_empty_categories && !(c.topic_count > 0)) {
       return false;
     }
     return true;

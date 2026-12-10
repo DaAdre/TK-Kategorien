@@ -4,6 +4,7 @@ en:
     settings:
       only_top_level: "Zeigt nur Hauptkategorien an, keine Unterkategorien."
       exclude_categories: "Kategorien, die ausgeblendet werden sollen – Slug oder ID, ein Eintrag pro Zeile."
+      hide_empty_categories: "Blendet Kategorien ohne Themen (0 Beiträge) im Hero-Panel und im Kachel-Grid aus."
       use_sprite_icons: "Nutzt statt der eingebauten Inline-Icons die tk-<key>-Symbole aus dem Theme-Sprite (assets/icons/tk-icons.svg). Die verwendeten tk-* müssen in svg_icon_subset eingetragen sein."
       category_icons: "Icon pro Kategorie festlegen: Kategorie im Dropdown auswählen, dann den Icon-Namen eintragen. Hat Vorrang vor der Heuristik und vor icon_overrides. Verfügbare Namen: tk-server, tk-storage, tk-network, tk-edge, tk-linux, tk-virt, tk-automation, tk-ops, tk-chip, tk-shield, tk-cloud, tk-wrench, tk-book, tk-chat, tk-default, tk-support, tk-calendar, tk-team – alternativ ein Font-Awesome- oder Discourse-Icon. Jeder Name muss in svg_icon_subset stehen (siehe assets/icons/README.md)."
       icon_fallback: "Verhalten für Kategorien ohne Eintrag in category_icons: heuristic errät ein passendes Icon aus Slug/Name, fixed verwendet immer fallback_icon."

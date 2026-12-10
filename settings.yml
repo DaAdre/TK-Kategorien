@@ -15,6 +15,13 @@ exclude_categories:
   list_type: simple
   default: ""
 
+# Kategorien ohne Themen (topic_count = 0) in Panel/Kachel-Grid ausblenden -
+# wirkt auf neue Besucher wie eine unfertige Baustelle, wenn sie prominent
+# mit "0" auf der Startseite stehen.
+hide_empty_categories:
+  type: bool
+  default: true
+
 # ---- Icons ---------------------------------------------------------------
 
 # Statt der eingebauten Inline-Line-Icons die Symbole tk-<key> aus dem
@@ -24,14 +31,24 @@ use_sprite_icons:
   type: bool
   default: true
 
-# Icon je Kategorie: Kategorie im Dropdown auswaehlen + Icon-Namen eintragen.
-# Hat Vorrang vor Heuristik und icon_overrides.
+# Manuelle Übersteuerung pro Kategorie: Kategorie im Dropdown auswaehlen +
+# Icon-Namen eintragen. Hat Vorrang vor allem anderen (auch vor dem nativen
+# Kategorie-Icon unten). Fuer die meisten Kategorien NICHT noetig - siehe
+# naechster Absatz.
+#
 # Icon-Namen (Sprite):
 #   tk-server tk-storage tk-network tk-edge tk-linux tk-virt tk-automation
 #   tk-ops tk-chip tk-shield tk-cloud tk-wrench tk-book tk-chat tk-default
 #   tk-support tk-calendar tk-team
 # oder ein Font-Awesome-/Discourse-Icon (folder, users, calendar-days, fab-github …).
 # Jeder verwendete Name muss in der Site-Einstellung svg_icon_subset stehen.
+#
+# WICHTIG: Ist in der Kategorie selbst (Kategorie bearbeiten -> Style ->
+# Icon) bereits ein Icon gesetzt, wird dieses automatisch uebernommen -
+# dafuer muss hier NICHTS eingetragen werden. category_icons/icon_overrides
+# sind nur fuer Faelle gedacht, in denen ein ANDERES Icon als das native
+# Kategorie-Icon angezeigt werden soll (z. B. ein eigenes tk-Icon statt des
+# Font-Awesome-Icons aus der Kategorie).
 category_icons:
   type: objects
   default: []

@@ -39,8 +39,16 @@ javascripts/discourse/
 
 **Icons:**
 
-- **`category_icons`** *(empfohlen)* – pro Zeile eine Kategorie im Dropdown
-  wählen + Icon-Namen eintragen. Vorrang vor allem anderen.
+Reihenfolge, nach der das Icon einer Kategorie bestimmt wird: `category_icons`
+→ `icon_overrides` → **natives Kategorie-Icon** (Kategorie bearbeiten → Style
+→ Icon, wird automatisch übernommen, keine Einstellung nötig) → Heuristik/
+`fallback_icon`.
+
+- **`category_icons`** *(nur für Ausnahmen)* – pro Zeile eine Kategorie im
+  Dropdown wählen + Icon-Namen eintragen. Vorrang vor allem anderen,
+  insbesondere auch vor dem nativen Kategorie-Icon – nur nötig, wenn eine
+  Kategorie ein *anderes* Icon zeigen soll als das in der Kategorie selbst
+  hinterlegte.
 - `icon_fallback` – für Kategorien ohne Eintrag: `heuristic` (aus Slug/Name
   raten) oder `fixed` (immer `fallback_icon`).
 - `fallback_icon` – Icon für `icon_fallback = fixed`.
@@ -56,7 +64,8 @@ tk-support, tk-calendar, tk-team`) **oder** ein Font-Awesome-/Discourse-Icon
 in der Site-Einstellung **`svg_icon_subset`** stehen.
 
 **Reihenfolge / Filter:** `order_by` (`position` | `activity`), `only_top_level`,
-`exclude_categories` (Slugs/IDs).
+`exclude_categories` (Slugs/IDs), `hide_empty_categories` (blendet Kategorien
+ohne Themen aus, Standard: an).
 
 **Hero-Panel:** `panel_title`, `panel_subtitle`, `max_categories`,
 `show_topic_count`.
