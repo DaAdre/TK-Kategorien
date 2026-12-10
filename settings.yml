@@ -20,7 +20,7 @@ exclude_categories:
 # mit "0" auf der Startseite stehen.
 hide_empty_categories:
   type: bool
-  default: true
+  default: false
 
 # ---- Icons ---------------------------------------------------------------
 
@@ -104,13 +104,13 @@ panel_subtitle:
 
 max_categories:
   type: integer
-  default: 8
+  default: 10
   min: 1
   max: 30
 
 show_topic_count:
   type: bool
-  default: false
+  default: true
 
 # ---- Kategorienseite (/categories) als Kachel-Grid ---------------------
 enable_categories_page:
@@ -127,7 +127,7 @@ categories_page_intro:
 
 categories_page_columns:
   type: enum
-  default: "3"
+  default: "2"
   choices:
     - "2"
     - "3"
@@ -151,7 +151,8 @@ category_descriptions:
   list_type: simple
   default: ""
 
-# Zusatzzeile "Typische Themen" je Kategorie: "slug,Text" pro Zeile.
+# Schlagwort-Pills je Kategorie: "slug,Schlagwort1,Schlagwort2,..." pro Zeile.
+# Werden unten auf der Kachel als einzelne Pills dargestellt.
 category_topics:
   type: list
   list_type: simple

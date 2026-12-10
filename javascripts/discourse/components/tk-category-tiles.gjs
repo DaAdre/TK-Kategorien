@@ -53,8 +53,16 @@ export default class TkCategoryTiles extends Component {
       name: category.name,
       url: category.url,
       description: this.#descriptionFor(category),
-      topics: this.topicsHints.get(norm(category.slug)) || "",
+      tags: this.#tagsFor(category),
     }));
+  }
+
+  #tagsFor(category) {
+    const raw = this.topicsHints.get(norm(category.slug)) || "";
+    return raw
+      .split(",")
+      .map((tag) => tag.trim())
+      .filter(Boolean);
   }
 
   #descriptionFor(category) {
@@ -97,13 +105,15 @@ export default class TkCategoryTiles extends Component {
                 {{#if row.description}}
                   <span class="tk-cat-tile__desc">{{row.description}}</span>
                 {{/if}}
-                {{#if row.topics}}
-                  <span class="tk-cat-tile__topics">
-                    <strong>{{settings.topics_label}}</strong>
-                    {{row.topics}}
-                  </span>
-                {{/if}}
               </span>
+              {{#if row.tags.length}}
+                <span class="tk-cat-tile__tags">
+                  <span class="tk-cat-tile__tags-label">{{settings.topics_label}}</span>
+                  {{#each row.tags as |tag|}}
+                    <span class="tk-cat-tile__tag">{{tag}}</span>
+                  {{/each}}
+                </span>
+              {{/if}}
             </a>
           {{/each}}
         </div>

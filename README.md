@@ -74,7 +74,9 @@ ohne Themen aus, Standard: an).
 `categories_page_intro`, `categories_page_columns` (2/3/4),
 `description_max_length` (0 = nicht kürzen), `topics_label`,
 `category_descriptions` (`slug,Text` – überschreibt die Kategorie-Beschreibung),
-`category_topics` (`slug,Text` – „Typische Themen"-Zeile).
+`category_topics` (`slug,Komma,getrennte,Schlagworte` – werden als Pills unten
+auf der Kachel angezeigt; `topics_label` ist dabei nur noch ein unsichtbares
+Label für Screenreader).
 
 ## Installation
 
